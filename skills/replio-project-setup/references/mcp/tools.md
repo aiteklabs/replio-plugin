@@ -60,14 +60,15 @@ Read tools first, then write tools; "none" means MCP has no tool of that kind.
   `email`, optional `name` and `phone`; optional `locale`; `channel` app,
   both or phone; a preview with seats before and after until
   `confirm: true`).
-- **Reporting**: read `get_project_kpis` (sessions, average AI score 0 to 10,
-  trainee counts, first-versus-recent progression), `get_recent_activity`
-  (who trained over the last `days`, default 1, with per-trainee scores),
+- **Reporting**: read `get_project_kpis` (team numbers: sessions, team
+  average AI score 0 to 10, trainee counts, first-versus-recent progression),
+  `get_recent_activity` (sessions and team average over the last `days`,
+  default 1, and who trained with their number of sessions),
   `list_sessions` (one row per session over the last `days`, default 7, max
   90, optional `traineeEmail`; paged with `limit`, `cursor`, `hasMore`,
-  `nextCursor`), `get_session` (one session: analysis summary, strengths,
-  improvements, score breakdown, the five skill scores, key moments, the
-  trainee's goal; expert sessions return a recap instead),
+  `nextCursor`; no score), `get_session` (the coaching notes of one session:
+  summary, strengths, improvements, key moments, the trainee's goal; no
+  score; expert sessions return a recap instead),
   `get_session_transcript` (the conversation turns, first 200; manager
   connections only). The session-analyst skill in this plugin builds reports
   on these.
@@ -84,9 +85,11 @@ The phases below exist on manager connections only (see the next section).
   `confirm`, restore), `set_contact_group_members` (`action` add or remove),
   `assign_contacts_to_project` (`contactIds` and/or `groupIds` into an ACTIVE
   project with `channel`; preview with seats, then `confirm: true`).
-- **Trainees**: read `list_project_trainees` (status, sessions, score, last
+- **Trainees**: read `list_project_trainees` (status, sessions, last
   activity, paged max 50; the source of `membershipId`), `get_trainee` (one
-  person's stats and 10 recent sessions). Write `manage_trainee` (`action`
+  person's activity, recurring strengths and improvement areas, 10 recent
+  sessions). No tool returns a score, a rating or a ranking of a named
+  person: individual scores are on the Replio dashboard. Write `manage_trainee` (`action`
   resend_invitation, deactivate, reactivate, remove, send_reminder; every
   action except reactivate previews first), `set_trainee_personas` (the full
   list of persona ids one trainee may practise with; `[]` lifts the
@@ -141,7 +144,7 @@ The phases below exist on manager connections only (see the next section).
 
 `get_session_transcript` is listed for manager connections only. Setup and
 read codes do not see it and are refused if they call it: a transcript is a
-different disclosure than the scores a code was shared for.
+different disclosure than the reporting a code was shared for.
 
 A code is re-checked on every call: removing the manager who minted it,
 revoking the code, or deleting the project ends access. Relay such refusals
@@ -188,7 +191,7 @@ work this way:
 
 `get_session_transcript` is read-only but opens a trainee's conversation:
 call it only when the user asked for the conversation itself, never to
-decorate a score report.
+decorate a report.
 
 `add_knowledge_url` and `add_library_document` kind `url` fetch a public web
 page (`openWorldHint: true`). `invite_trainees`, `assign_contacts_to_project`,
@@ -226,9 +229,8 @@ and `invite_team_member` email people; a manager connection may reach at most
   organization's contact library in a group named after the project. Setup
   codes may carry an invitation cap.
 - `list_sessions` pages: keep calling with `nextCursor` while `hasMore` is
-  true before stating any count or average. Expert sessions (`mode:
-  "expert"`) carry no score and `analyzed` means their recap is ready; keep
-  them out of every average.
+  true before stating any count. Expert sessions (`mode: "expert"`) are
+  question-and-answer sessions; `analyzed` means their recap is ready.
 - `add_contacts` only stores people: no email, no seat, no project. An email
   already in the library is updated, a deactivated contact is reactivated.
   When it answers `processing: true`, poll `get_contact_import_job` until
