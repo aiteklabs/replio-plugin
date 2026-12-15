@@ -6,7 +6,7 @@
     "query": "Show me my training projects and the results of the first one.",
     "expected_behavior": [
       "Calls replio:list_projects, then replio:get_project_kpis with the first project's id",
-      "Reports session counts, average score and trainee progression from the tool result, never invented numbers",
+      "Reports session counts, the team average and the team progression from the tool result, never invented numbers and no score of a named person",
       "Does not start a setup flow or call any write tool"
     ]
   },
@@ -17,7 +17,7 @@
     "query": "Did my team train yesterday, and how did it go?",
     "expected_behavior": [
       "Calls replio:list_projects if no project is in context, then replio:get_recent_activity with days 1",
-      "Lists yesterday's sessions per trainee with scores, or states plainly that nobody trained yesterday",
+      "Lists who trained yesterday with their number of sessions and the team average, or states plainly that nobody trained yesterday",
       "Stays read-only"
     ]
   },

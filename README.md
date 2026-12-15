@@ -95,9 +95,9 @@ Then try:
 - **Configure the training.** Realtime feedback, hidden persona details,
   hidden goal selection, Replio Live on the project. Expert chat, practice
   quizzes and reminder emails are always on.
-- **Invite trainees and read results.** Session counts, average score,
-  per-trainee progression, who trained yesterday, and every session with
-  its analysis.
+- **Invite trainees and read results.** Session counts, the team average,
+  team progression, who trained yesterday, and the coaching notes of every
+  session. Scores of one person stay on the Replio dashboard.
 - **Get reports.** A weekly team report, a coaching note for one trainee,
   or a review of which personas need a look, written from the session
   results.
@@ -165,7 +165,7 @@ npx skills update
 ```
 
 A new version is announced only when `version` changes in every manifest
-(`scripts/bump-version.sh <version>` edits all five at once).
+(the five are listed in [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Privacy and support
 

@@ -1,4 +1,4 @@
-# replio-plugin: Agent Guide
+# Contributing to replio-plugin
 
 Skill and plugin manifests for the Replio MCP server. This repository is public
 and is installed directly into end users' agents: every word ships.
@@ -39,6 +39,14 @@ and is installed directly into end users' agents: every word ships.
   holds its own OAuth grant: when the server invalidates grants, the MCPs tab
   shows "Authorization for scanning is missing"; fix it with Connect account,
   then Rescan.
+- **No score of a person.** The server returns scores for the team only,
+  and the directory policy refuses a product that scores or ranks a named
+  employee. No skill, report or eval may ask the agent to state, estimate or
+  rank a person's score; coaching notes on one session are fine.
+- **Directory file types.** The repository holds Markdown, text, JSON, YAML
+  and images only. No scripts, no `CLAUDE.md`, no `AGENTS.md`, no
+  `.claude/rules`: the Anthropic directory refuses them from an organization
+  that is not Verified.
 - **English only** in every file, including comments and commit messages. No
   emojis, no em dashes.
 
@@ -51,7 +59,7 @@ and is installed directly into end users' agents: every word ships.
   `references/recipes/` one file per known situation (what to collect, goals,
   businessContext shape); `agents/openai.yaml` the Codex interface block.
 - `skills/replio-session-analyst/`: reporting. `SKILL.md` holds the data
-  model, how a score is made and the rules; `references/reports/` one file
+  model, where the scores are and the rules; `references/reports/` one file
   per report; `references/persona-fix-map.md` a copy of the persona section
   of failure-modes.md (no cross-skill links, so keep the two in sync).
 - `skill-evals/`: one JSON per skill in Anthropic's evaluation format (query +
@@ -70,7 +78,8 @@ and is installed directly into end users' agents: every word ships.
 1. Update the skill and references to match the live `tools/list`.
 2. Run the evals in `skill-evals/` against a test organization.
 3. `claude plugin validate --strict .` must pass.
-4. Raise `version` in the five manifests with `scripts/bump-version.sh
-   <version>`.
+4. Raise `version` to the same value in the five manifests:
+   `.claude-plugin/plugin.json`, `plugin.json`, `.codex-plugin/plugin.json`,
+   `.cursor-plugin/plugin.json`, `server.json`.
 5. Merge to `main`. The Anthropic directory follows `main`; re-upload the zip
    to OpenAI.

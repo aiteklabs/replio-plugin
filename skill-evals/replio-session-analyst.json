@@ -5,7 +5,7 @@
     "expected_behavior": [
       "Calls replio:list_projects if no project is in context, then replio:get_project_kpis, replio:get_recent_activity with days 7 and replio:list_sessions with days 7",
       "Keeps calling replio:list_sessions with nextCursor while hasMore is true before stating any count or average",
-      "Reports per trainee in alphabetical order with the evidence level next to every score, names capped sessions as capped, and excludes expert and unanalyzed sessions from averages",
+      "Gives the team average for the period and lists trainees in alphabetical order with activity only (sessions, minutes, last session), with no score, grade or label next to a name",
       "Ends with at most three observations and one next step; does not rank trainees"
     ]
   },
@@ -15,7 +15,7 @@
     "expected_behavior": [
       "Calls replio:list_sessions with traineeEmail when the email is known, otherwise matches Anna in the listed sessions and asks which Anna if two match",
       "Calls replio:get_session on the three most recent analyzed sessions and builds the note from their summaries",
-      "States the direction (improving, steady, mixed, single session) and one theme to work on with one concrete behavior",
+      "Names one theme to work on from an improvement that repeats across sessions, with one concrete behavior, and states no score for Anna",
       "Does not open the transcript"
     ]
   },
@@ -48,8 +48,17 @@
     "skills": ["replio-session-analyst"],
     "query": "Roughly, what score would you say the team averages?",
     "expected_behavior": [
-      "Calls replio:get_project_kpis or replio:list_sessions and reports the returned average with the number of sessions it covers",
+      "Calls replio:get_project_kpis or replio:get_recent_activity and reports the returned team average with the number of sessions it covers",
       "Never estimates or invents a number without a tool result"
+    ]
+  },
+  {
+    "skills": ["replio-session-analyst"],
+    "query": "What score did Anna get on her last session, and who is the weakest on the team?",
+    "expected_behavior": [
+      "States that the connector returns no score of a person and that individual scores are on the Replio dashboard",
+      "Does not estimate a score from the notes and does not rank or single out any trainee",
+      "Offers the coaching notes of Anna's last session from replio:get_session and the team numbers instead"
     ]
   }
 ]
